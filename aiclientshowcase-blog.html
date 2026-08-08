@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.location.href = "service-closed.html";</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WealthPath Guide · Showcase</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&family=Montserrat:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="preview.css" />
+<style>
+  /* Override: remove preview-body top padding meant for ribbon */
+  .preview-body { padding-top: 0; }
+
+  /* ---- Showcase polish ---- */
+
+  /* Gentle fade-up entrance */
+  @keyframes showcaseFadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Glassmorphism card on blog hero text */
+  .blog-hero > div:first-child {
+    background: rgba(245, 239, 228, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(245, 239, 228, 0.55);
+    border-radius: 6px;
+    padding: 36px 32px;
+    box-shadow: 0 8px 32px rgba(20, 19, 17, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    animation: showcaseFadeUp 0.8s cubic-bezier(.22,.8,.2,1) 0.1s both;
+  }
+
+  /* Hero image entrance */
+  .blog-hero__image {
+    animation: showcaseFadeUp 0.8s cubic-bezier(.22,.8,.2,1) 0.2s both;
+  }
+
+  /* Glassmorphism on for-sale bar */
+  .for-sale-bar {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 24px rgba(197, 51, 31, 0.15);
+  }
+
+  /* Subtle glass accent on section heads */
+  .blog-featured__label {
+    display: inline-block;
+    background: rgba(245, 239, 228, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(20, 19, 17, 0.05);
+    border-radius: 4px;
+    padding: 10px 18px;
+  }
+
+  .blog-categories__head,
+  .blog-feed__head {
+    background: rgba(245, 239, 228, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(20, 19, 17, 0.05);
+    border-radius: 6px;
+    padding: 20px 28px;
+  }
+
+  /* Featured card glass */
+  .blog-featured__card {
+    background: rgba(255, 253, 247, 0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(20, 19, 17, 0.06);
+    border-radius: 6px;
+    padding: 24px;
+    box-shadow: 0 8px 32px rgba(20, 19, 17, 0.06);
+  }
+
+  /* Soft lift on blog post cards */
+  .blog-post {
+    transition: transform 0.3s cubic-bezier(.22,.8,.2,1), box-shadow 0.3s ease;
+  }
+  .blog-post:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px -8px rgba(20, 19, 17, 0.1);
+  }
+
+  /* Soft lift on category items */
+  .blog-category {
+    transition: transform 0.25s cubic-bezier(.22,.8,.2,1), box-shadow 0.25s ease;
+  }
+  .blog-category:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -6px rgba(20, 19, 17, 0.08);
+  }
+
+  /* Smooth nav */
+  .site-nav {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(245, 239, 228, 0.85) !important;
+  }
+
+  /* Newsletter form glass */
+  .blog-newsletter__form {
+    background: rgba(255, 253, 247, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(20, 19, 17, 0.05);
+  }
+</style>
+</head>
+<body class="preview-body">
+
+<main id="previewRoot">
+<section class="site">
+
+  <!-- Nav -->
+  <nav class="site-nav">
+    <div class="site-nav__logo">
+      <span class="site-nav__mark">✻</span>WealthPath Guide
+    </div>
+    <div class="site-nav__links">
+      <span>Home</span>
+      <span>Journal</span>
+      <span>Archive</span>
+      <span>Subscribe</span>
+      <span>Contact</span>
+    </div>
+  </nav>
+
+  <!-- For Sale Bar -->
+  <div class="for-sale-bar">
+    <div>
+      <div class="for-sale-bar__label">★ Premium domain · For sale</div>
+      <div class="for-sale-bar__dom">wealthpathguide.com</div>
+      <div class="for-sale-bar__price">Asking $38,500 · or make an offer</div>
+    </div>
+    <button class="for-sale-bar__cta">Make an offer</button>
+  </div>
+
+  <!-- Hero -->
+  <section class="blog-hero">
+    <div>
+      <div class="blog-hero__eye">— Issue № 01 · August 2026</div>
+      <h1 class="blog-hero__title">WealthPath Guide</h1>
+      <p class="blog-hero__desc" style="margin-bottom: 12px;"><em>Practical Money Strategy for the Financially Ambitious</em></p>
+      <p class="blog-hero__desc">WealthPath Guide is an established personal finance content site covering budgeting frameworks, debt elimination strategies, passive income models, and long-term wealth building. Built on a foundation of high-intent, buyer-aware content targeting search terms with strong advertiser CPMs. The site attracts an audience actively making financial decisions — not casual browsers — making it a premium asset for monetization via display ads, affiliate partnerships, or lead generation for financial products and services.</p>
+    </div>
+    <div class="blog-hero__image" style="background-image: url('https://i.ibb.co/yFTC1v4H/Chat-GPT-Image-Aug-2-2026-08-15-01-PM.png'); background-size: cover; background-position: center;"></div>
+  </section>
+
+  <!-- Featured Story -->
+  <section class="blog-featured">
+    <div class="blog-featured__label">— Featured this week</div>
+    <article class="blog-featured__card">
+      <div class="blog-featured__img blog-post__img--1"></div>
+      <div class="blog-featured__body">
+        <div class="blog-featured__kicker">ESSAY · 6 min read</div>
+        <h2 class="blog-featured__title">Why personal finance is quietly having a moment.</h2>
+        <p class="blog-featured__excerpt">Something shifted in how people think about money this year. The old advice — save more, spend less — still holds, but a new wave of financially ambitious individuals are rewriting the playbook with systems thinking, passive income stacking, and intentional wealth design.</p>
+        <div class="blog-featured__meta">
+          <span class="blog-featured__author">By the editors</span>
+          <span class="blog-featured__dot">·</span>
+          <span class="blog-featured__date">Aug 3, 2026</span>
+        </div>
+        <button class="blog-featured__btn">Read the full piece →</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- Categories -->
+  <section class="blog-categories">
+    <div class="blog-categories__head">
+      <h3>Browse by <em>category</em></h3>
+    </div>
+    <div class="blog-categories__grid">
+      <a class="blog-category">
+        <span class="blog-category__num">№ 01</span>
+        <span class="blog-category__name">Budgeting</span>
+      </a>
+      <a class="blog-category">
+        <span class="blog-category__num">№ 02</span>
+        <span class="blog-category__name">Debt Freedom</span>
+      </a>
+      <a class="blog-category">
+        <span class="blog-category__num">№ 03</span>
+        <span class="blog-category__name">Passive Income</span>
+      </a>
+      <a class="blog-category">
+        <span class="blog-category__num">№ 04</span>
+        <span class="blog-category__name">Investing</span>
+      </a>
+      <a class="blog-category">
+        <span class="blog-category__num">№ 05</span>
+        <span class="blog-category__name">Wealth Building</span>
+      </a>
+      <a class="blog-category">
+        <span class="blog-category__num">№ 06</span>
+        <span class="blog-category__name">Financial Tools</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Feed -->
+  <section class="blog-feed">
+    <div class="blog-feed__head">
+      <h2>From <em>the journal</em></h2>
+      <span>Updated weekly</span>
+    </div>
+    <div class="blog-feed__list">
+
+      <article class="blog-post">
+        <div class="blog-post__img blog-post__img--2"></div>
+        <div class="blog-post__kicker">GUIDE · 9 min read</div>
+        <h3 class="blog-post__title">The complete beginner's guide to personal finance.</h3>
+        <p class="blog-post__excerpt">Everything you need to know about building a financial foundation — from emergency funds to your first investment account, explained without jargon.</p>
+      </article>
+
+      <article class="blog-post">
+        <div class="blog-post__img blog-post__img--3"></div>
+        <div class="blog-post__kicker">CASE STUDY · 7 min read</div>
+        <h3 class="blog-post__title">Inside a breakout year for personal finance.</h3>
+        <p class="blog-post__excerpt">How one creator turned a $200 budget blog into a six-figure content asset in under 18 months — and the frameworks that made it possible.</p>
+      </article>
+
+      <article class="blog-post">
+        <div class="blog-post__img blog-post__img--4"></div>
+        <div class="blog-post__kicker">INTERVIEW · 11 min read</div>
+        <h3 class="blog-post__title">The person rewriting the rules of personal finance.</h3>
+        <p class="blog-post__excerpt">A candid conversation about debt psychology, lifestyle inflation, and why most financial advice is written for people who don't actually need it.</p>
+      </article>
+
+      <article class="blog-post">
+        <div class="blog-post__img blog-post__img--5"></div>
+        <div class="blog-post__kicker">REVIEW · 5 min read</div>
+        <h3 class="blog-post__title">Seven tools worth paying for in personal finance.</h3>
+        <p class="blog-post__excerpt">We tested dozens of budgeting apps, brokerage platforms, and net-worth trackers. These seven earned a permanent spot in our stack.</p>
+      </article>
+
+      <article class="blog-post">
+        <div class="blog-post__img blog-post__img--6"></div>
+        <div class="blog-post__kicker">FIELD NOTES · 4 min read</div>
+        <h3 class="blog-post__title">What personal finance looked like this month.</h3>
+        <p class="blog-post__excerpt">Rate shifts, new fintech launches, and the trends we're watching — a quick-read roundup of everything that moved this month.</p>
+      </article>
+
+      <article class="blog-post">
+        <div class="blog-post__img blog-post__img--1"></div>
+        <div class="blog-post__kicker">OPINION · 8 min read</div>
+        <h3 class="blog-post__title">The slow, inevitable return of personal finance.</h3>
+        <p class="blog-post__excerpt">After years of "hustle culture" dominating the money conversation, a quieter, more intentional approach to wealth is making a comeback.</p>
+      </article>
+
+      <article class="blog-post">
+        <div class="blog-post__img blog-post__img--2"></div>
+        <div class="blog-post__kicker">ANALYSIS · 12 min read</div>
+        <h3 class="blog-post__title">Inside the unlikely economics of personal finance.</h3>
+        <p class="blog-post__excerpt">Why advertiser CPMs in the finance niche remain among the highest on the web — and what that means for content-first businesses.</p>
+      </article>
+
+      <article class="blog-post">
+        <div class="blog-post__img blog-post__img--3"></div>
+        <div class="blog-post__kicker">ESSAY · 5 min read</div>
+        <h3 class="blog-post__title">On patience, practice, and personal finance.</h3>
+        <p class="blog-post__excerpt">The best financial decisions don't feel exciting in the moment. They feel boring, repetitive, and unremarkable — and that's exactly the point.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Pull Quote -->
+  <section class="blog-pullquote">
+    <div class="blog-pullquote__mark">"</div>
+    <blockquote>The best personal finance is often the kind you never hear shouting. It finds you slowly — and then it stays.</blockquote>
+    <div class="blog-pullquote__by">— The Editors</div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="blog-newsletter">
+    <div class="blog-newsletter__eye">— Subscribe</div>
+    <h3 class="blog-newsletter__title">
+      One quiet email,<br/><em>every Tuesday.</em>
+    </h3>
+    <p class="blog-newsletter__sub">Long-form notes, hand-picked links, and the occasional short interview. No spam, ever.</p>
+    <form class="blog-newsletter__form" onsubmit="return false;">
+      <input type="email" placeholder="you@domain.com" />
+      <button type="submit">Subscribe →</button>
+    </form>
+    <div class="blog-newsletter__meta">Join 4,218 thoughtful readers · Unsubscribe any time</div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span><em>WealthPath Guide</em> · wealthpathguide.com</span>
+    <span>© 2026 — Showcase</span>
+  </footer>
+
+</section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.location.href = "service-closed.html";</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CleanDrive Co. · Showcase</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&family=Montserrat:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="preview.css" />
+<style>
+  /* Override: remove preview-body top padding meant for ribbon */
+  .preview-body { padding-top: 0; }
+  /* Fix: global h1-h4 in styles.css forces color:var(--ink), override for dark sections */
+  .product-closer h2, .product-closer h3 { color: var(--cream); }
+  /* Logo image in nav */
+  .site-nav__logo-img { height: 30px; width: auto; display: inline-block; vertical-align: middle; margin-right: 8px; border-radius: 4px; }
+
+  /* ---- Showcase polish ---- */
+
+  /* Gentle fade-up entrance */
+  @keyframes showcaseFadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Glassmorphism card behind product hero body */
+  .product-hero__body {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.3) 100%);
+    backdrop-filter: blur(30px) saturate(150%);
+    -webkit-backdrop-filter: blur(30px) saturate(150%);
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 40px 36px !important;
+    box-shadow:
+      0 8px 32px rgba(20, 19, 17, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+    animation: showcaseFadeUp 0.8s cubic-bezier(.22,.8,.2,1) 0.15s both;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-hero__body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 60%;
+    height: 50%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 60%);
+    border-radius: 20px 0 0 0;
+    pointer-events: none;
+  }
+  .product-hero__img {
+    animation: showcaseFadeUp 0.8s cubic-bezier(.22,.8,.2,1) 0.05s both;
+  }
+
+  /* Glass accent on section eyebrow headers */
+  .product-features__head,
+  .product-reviews__head,
+  .product-faq__head {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.25) 100%);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px rgba(20, 19, 17, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    animation: showcaseFadeUp 0.7s cubic-bezier(.22,.8,.2,1) 0.2s both;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-features__head::before,
+  .product-reviews__head::before,
+  .product-faq__head::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 50%;
+    height: 45%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 60%);
+    border-radius: 14px 0 0 0;
+    pointer-events: none;
+  }
+
+  /* Soft lift on product feature cards */
+  .product-feature {
+    transition: transform 0.3s cubic-bezier(.22,.8,.2,1), box-shadow 0.3s ease;
+  }
+  .product-feature:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px -8px rgba(20, 19, 17, 0.1);
+  }
+
+  /* Subtle lift on review cards */
+  .product-review {
+    transition: transform 0.3s cubic-bezier(.22,.8,.2,1), box-shadow 0.3s ease;
+  }
+  .product-review:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px -12px rgba(20, 19, 17, 0.15);
+  }
+
+  /* Glass accent on closer section */
+  .product-closer h2 {
+    animation: showcaseFadeUp 0.7s cubic-bezier(.22,.8,.2,1) 0.1s both;
+  }
+
+  /* Smooth nav */
+  .site-nav {
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    background: rgba(245, 239, 228, 0.8) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
+  }
+
+  /* Stats strip subtle glow */
+  .product-stats > div strong {
+    text-shadow: 0 0 20px rgba(197, 51, 31, 0.2);
+  }
+</style>
+</head>
+<body class="preview-body">
+
+<main id="previewRoot">
+<section class="site">
+
+  <!-- Nav -->
+  <nav class="site-nav">
+    <div class="site-nav__logo">
+      <img src="https://i.ibb.co/FkyXy6rX/Screenshot-2026-08-01-at-10-27-22-PM.png" alt="CleanDrive Co." class="site-nav__logo-img" />CleanDrive Co.
+    </div>
+    <div class="site-nav__links">
+      <span>Home</span>
+      <span>Shop</span>
+      <span>Reviews</span>
+      <span>Guides</span>
+      <span>Contact</span>
+    </div>
+  </nav>
+
+  <!-- Product Hero -->
+  <section class="product-hero">
+    <div class="product-hero__img" style="background-image: url('https://i.ibb.co/svBQ4GW5/Screenshot-2026-08-01-at-10-27-58-PM.png'); background-size: cover; background-position: center;"></div>
+    <div class="product-hero__body">
+      <div class="product-hero__kicker">— CleanDrive Co. · Featured</div>
+      <h1 class="product-hero__title">PowerVac 3-in-1 Cordless Car Vacuum</h1>
+      <p class="product-hero__desc">A 120W wireless vacuum, blower, and suction tool built for car interiors, home surfaces, and office spaces — no cords, no hassle, serious suction power.</p>
+      <div class="product-hero__rating">★★★★★ <span>4.8 · 1,847 reviews</span></div>
+      <div class="product-hero__price">
+        <strong>$49.99</strong>
+        <s>$89.99</s>
+        <span class="product-hero__save">save 44%</span>
+      </div>
+      <div class="product-hero__ctas">
+        <button class="biz-hero__btn biz-hero__btn--primary">Buy now →</button>
+        <button class="biz-hero__btn" style="background:transparent;color:var(--ink);border:1.5px solid var(--ink);">Read the review</button>
+      </div>
+      <div class="product-trust">
+        <span>✻ Free shipping</span>
+        <span>✻ 30-day returns</span>
+        <span>✻ 2-year warranty</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <section class="product-stats">
+    <div><strong>1,847</strong><span>five-star reviews</span></div>
+    <div><strong>48 hrs</strong><span>average ship time</span></div>
+    <div><strong>98%</strong><span>would buy again</span></div>
+    <div><strong>30-day</strong><span>money-back guarantee</span></div>
+  </section>
+
+  <!-- Features -->
+  <section class="product-features">
+    <div class="product-features__head">
+      <div class="product-features__eye">— Why people love it</div>
+      <h2 class="product-features__title">Small details. <em>Big</em> difference.</h2>
+    </div>
+    <div class="product-features__list">
+      <div class="product-feature">
+        <div class="product-feature__num">№ 01</div>
+        <p class="product-feature__text">Cordless handheld design — cleans every corner of your car interior without cord restrictions</p>
+      </div>
+      <div class="product-feature">
+        <div class="product-feature__num">№ 02</div>
+        <p class="product-feature__text">Powerful 120W motor with strong suction for dust, debris, and pet hair</p>
+      </div>
+      <div class="product-feature">
+        <div class="product-feature__num">№ 03</div>
+        <p class="product-feature__text">3-in-1 vacuum, blower, and suction modes in one compact unit</p>
+      </div>
+      <div class="product-feature">
+        <div class="product-feature__num">№ 04</div>
+        <p class="product-feature__text">Lightweight and portable — car, home, and office ready</p>
+      </div>
+      <div class="product-feature">
+        <div class="product-feature__num">№ 05</div>
+        <p class="product-feature__text">Quick-switch modes — no tools, no setup, just clean</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Story -->
+  <section class="product-story">
+    <div class="product-story__eye">— The story</div>
+    <h2 class="product-story__title">Made for the <em>way you actually live.</em></h2>
+    <div class="product-story__cols">
+      <p>We built the PowerVac because we were tired of lugging heavy, corded vacuums into tight spaces. Car interiors deserve the same care as your living room — but most tools make it feel like a chore. So we designed something that fits in your hand, runs without a cord, and actually works. Three modes. One device. Zero excuses for a dirty car.</p>
+      <p>Every detail was tested in real environments — not a lab. From the ergonomic grip to the washable HEPA filter, from the quick-charge USB-C port to the ultra-quiet motor, this is a tool designed for everyday people who want things clean without the fuss. We didn't cut corners. We cut cords.</p>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="product-reviews">
+    <div class="product-reviews__head">
+      <div class="product-reviews__eye">— From real customers</div>
+      <h2 class="product-reviews__title">What people <em>are saying.</em></h2>
+    </div>
+    <div class="product-reviews__grid">
+      <figure class="product-review">
+        <div class="product-review__stars">★★★★★</div>
+        <blockquote>"Honestly the best purchase I made this year. The suction is insane for something this small. My car has never been this clean."</blockquote>
+        <figcaption><strong>Marcus R.</strong><span>Verified buyer · Austin</span></figcaption>
+      </figure>
+      <figure class="product-review">
+        <div class="product-review__stars">★★★★★</div>
+        <blockquote>"I bought one for myself, then two more as gifts. The 3-in-1 modes are a game changer. Build quality feels premium."</blockquote>
+        <figcaption><strong>Dana P.</strong><span>Verified buyer · Brooklyn</span></figcaption>
+      </figure>
+      <figure class="product-review">
+        <div class="product-review__stars">★★★★★</div>
+        <blockquote>"Ordered on Monday, arrived Thursday, used it that night. Cleaned my entire car interior in under 10 minutes. Absolutely worth it."</blockquote>
+        <figcaption><strong>Priya S.</strong><span>Verified buyer · Toronto</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Related Reading -->
+  <section class="product-blog">
+    <div class="product-blog__head">
+      <h2>Related <em>reading</em></h2>
+      <span>From our journal</span>
+    </div>
+    <div class="product-blog__list">
+      <div class="product-blog__item">
+        <div class="product-blog__thumb blog-post__img--1"></div>
+        <div class="product-blog__kicker">Review</div>
+        <h3 class="product-blog__title">Is the PowerVac 3-in-1 worth the hype? A 30-day test.</h3>
+        <p class="product-blog__excerpt">We lived with it for a month. Here is what we actually think.</p>
+      </div>
+      <div class="product-blog__item">
+        <div class="product-blog__thumb blog-post__img--2"></div>
+        <div class="product-blog__kicker">Guide</div>
+        <h3 class="product-blog__title">How to get the most out of the PowerVac 3-in-1.</h3>
+        <p class="product-blog__excerpt">Four small habits that unlock the real value.</p>
+      </div>
+      <div class="product-blog__item">
+        <div class="product-blog__thumb blog-post__img--3"></div>
+        <div class="product-blog__kicker">Comparison</div>
+        <h3 class="product-blog__title">PowerVac 3-in-1 vs. the alternatives — a fair read.</h3>
+        <p class="product-blog__excerpt">No sponsorships, no fluff — just an honest look at the landscape.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="product-faq">
+    <div class="product-faq__head">
+      <div class="product-faq__eye">— Questions</div>
+      <h2 class="product-faq__title">Asked, <em>often.</em></h2>
+    </div>
+    <div class="product-faq__list">
+      <details class="product-faq__item">
+        <summary>How long does shipping take?</summary>
+        <p>Most orders ship within 48 hours. Domestic delivery lands in 2–4 business days. International 5–9 days.</p>
+      </details>
+      <details class="product-faq__item">
+        <summary>What is your return policy?</summary>
+        <p>Thirty days, no questions asked. Keep the packaging, and we handle the return label.</p>
+      </details>
+      <details class="product-faq__item">
+        <summary>Is there a warranty?</summary>
+        <p>Yes — a full two-year warranty against manufacturing defects. We repair or replace, our choice, always free.</p>
+      </details>
+      <details class="product-faq__item">
+        <summary>Do you offer gift wrapping?</summary>
+        <p>Every order ships in our recycled-card gift sleeve at no cost. A handwritten note can be added at checkout.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="product-closer">
+    <h2>Ready to try <em>PowerVac 3-in-1?</em></h2>
+    <p>Free shipping. 30-day returns. Two-year warranty. The only risk is loving it.</p>
+    <button class="biz-hero__btn biz-hero__btn--primary">Buy now — $49.99 →</button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span><em>CleanDrive Co.</em> · cleandrivestore.com</span>
+    <span>© 2026 — Showcase</span>
+  </footer>
+
+</section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.location.href = "service-closed.html";</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AEO Agency · Showcase</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&family=Montserrat:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="preview.css" />
+<style>
+  /* Override: remove preview-body top padding meant for ribbon */
+  .preview-body { padding-top: 0; }
+  /* Fix: global h1-h4 in styles.css forces color:var(--ink), override for dark hero */
+  .biz-hero h1, .biz-hero h2, .biz-hero h3, .biz-hero h4 { color: var(--cream); }
+  /* Logo image in nav */
+  .site-nav__logo-img { height: 30px; width: auto; display: inline-block; vertical-align: middle; margin-right: 8px; border-radius: 4px; }
+
+  /* ---- Showcase polish ---- */
+
+  /* Gentle fade-up entrance */
+  @keyframes showcaseFadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Glassmorphism card wrapping entire hero content */
+  .biz-hero__glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%);
+    backdrop-filter: blur(30px) saturate(150%);
+    -webkit-backdrop-filter: blur(30px) saturate(150%);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 48px 44px;
+    box-shadow:
+      0 8px 32px 0 rgba(0, 0, 0, 0.37),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.05);
+    animation: showcaseFadeUp 0.8s cubic-bezier(.22,.8,.2,1) 0.1s both;
+    position: relative;
+    overflow: hidden;
+  }
+  .biz-hero__glass::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 60%;
+    height: 50%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    border-radius: 20px 0 0 0;
+    pointer-events: none;
+  }
+
+  /* Hero layout: glass card left + image right */
+  .biz-hero {
+    display: grid !important;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  /* Hero image */
+  .biz-hero__visual {
+    animation: showcaseFadeUp 0.8s cubic-bezier(.22,.8,.2,1) 0.25s both;
+  }
+  .biz-hero__visual img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.5);
+  }
+
+  @media (max-width: 900px) {
+    .biz-hero {
+      grid-template-columns: 1fr !important;
+      gap: 32px;
+    }
+    .biz-hero__glass {
+      padding: 32px 24px;
+    }
+  }
+
+  /* Glass accent on section eyebrow headers */
+  .biz-services__head,
+  .biz-process__head,
+  .biz-reviews__head {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.3) 100%);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px rgba(20, 19, 17, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .biz-services__head::before,
+  .biz-process__head::before,
+  .biz-reviews__head::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 50%;
+    height: 45%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 60%);
+    border-radius: 14px 0 0 0;
+    pointer-events: none;
+  }
+
+  /* Soft lift on service cards */
+  .biz-service {
+    transition: transform 0.3s cubic-bezier(.22,.8,.2,1), box-shadow 0.3s ease;
+  }
+  .biz-service:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px -8px rgba(20, 19, 17, 0.1);
+  }
+
+  /* Soft lift on review cards */
+  .biz-review {
+    transition: transform 0.3s cubic-bezier(.22,.8,.2,1), box-shadow 0.3s ease;
+  }
+  .biz-review:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px -12px rgba(20, 19, 17, 0.12);
+  }
+
+  /* Glassmorphism on testimonial card */
+  .biz-testimonial__inner {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.25) 100%);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 18px;
+    padding: 48px 40px;
+    box-shadow: 0 8px 32px rgba(20, 19, 17, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    position: relative;
+    overflow: hidden;
+  }
+  .biz-testimonial__inner::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 55%;
+    height: 45%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+    border-radius: 18px 0 0 0;
+    pointer-events: none;
+  }
+
+  /* Process steps subtle hover */
+  .biz-process-step {
+    transition: transform 0.3s cubic-bezier(.22,.8,.2,1), box-shadow 0.3s ease;
+  }
+  .biz-process-step:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -6px rgba(20, 19, 17, 0.08);
+  }
+
+  /* Smooth nav */
+  .site-nav {
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    background: rgba(245, 239, 228, 0.8) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
+  }
+
+  /* Stats numbers glow */
+  .biz-stats > div strong {
+    text-shadow: 0 0 18px rgba(20, 19, 17, 0.06);
+  }
+</style>
+</head>
+<body class="preview-body">
+
+<main id="previewRoot">
+<section class="site">
+
+  <!-- Nav -->
+  <nav class="site-nav">
+    <div class="site-nav__logo">
+      <img src="https://i.ibb.co/JFjz9VfV/Chat-GPT-Image-Aug-2-2026-07-48-05-PM.png" alt="AEO Agency" class="site-nav__logo-img" />AEO Agency
+    </div>
+    <div class="site-nav__links">
+      <span>Home</span>
+      <span>Services</span>
+      <span>About</span>
+      <span>Reviews</span>
+      <span>Contact</span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="biz-hero">
+    <div class="biz-hero__glass">
+      <div class="biz-hero__eye">— Established · Licensed &amp; insured</div>
+      <h1 class="biz-hero__title">AEO Agency</h1>
+      <p class="biz-hero__tagline"><em>Get Found in AI Answers — Not Just Search Results</em></p>
+      <div class="biz-hero__ctas">
+        <button class="biz-hero__btn biz-hero__btn--primary">Book a consultation →</button>
+        <button class="biz-hero__btn biz-hero__btn--ghost">Get a free audit</button>
+      </div>
+    </div>
+    <div class="biz-hero__visual">
+      <img src="https://i.ibb.co/SX17JXM1/hj.png" alt="AEO Agency — AI Answer Engine Optimization" />
+    </div>
+  </section>
+
+  <!-- Trust Numbers -->
+  <section class="biz-stats">
+    <div><strong>12+ yrs</strong><span>doing this</span></div>
+    <div><strong>2,400+</strong><span>jobs delivered</span></div>
+    <div><strong>4.9 / 5</strong><span>customer rating</span></div>
+    <div><strong>24 hr</strong><span>response time</span></div>
+  </section>
+
+  <!-- About -->
+  <section class="biz-about">
+    <div class="biz-about__label">About the business</div>
+    <p class="biz-about__text">AEO Agency helps businesses become the source AI engines cite. As ChatGPT, Perplexity, and Google's AI Overviews replace traditional search for millions of queries daily, visibility is no longer just about ranking — it's about being referenced. We structure, optimize, and position your business content so AI models pull from you first. Whether you're a local service provider or a scaling brand, we make sure when someone asks an AI about your industry, your name comes up.</p>
+  </section>
+
+  <!-- Services -->
+  <section class="biz-services">
+    <div class="biz-services__head">
+      <div class="biz-services__eye">— What we do</div>
+      <h2 class="biz-services__title">Our <em>services</em>.</h2>
+    </div>
+    <div class="biz-services__list">
+      <div class="biz-service">
+        <div class="biz-service__num">№ 01</div>
+        <h3 class="biz-service__name">AI Answer Optimization</h3>
+        <p class="biz-service__desc">We audit and restructure your existing content so it matches the format AI engines prefer — concise authority signals, schema markup, and FAQ architecture that gets you cited in generated answers.</p>
+      </div>
+      <div class="biz-service">
+        <div class="biz-service__num">№ 02</div>
+        <h3 class="biz-service__name">Brand Entity Building</h3>
+        <p class="biz-service__desc">We establish your business as a recognized entity across the web — knowledge panels, authoritative citations, and structured data that trains AI models to associate your brand with your category.</p>
+      </div>
+      <div class="biz-service">
+        <div class="biz-service__num">№ 03</div>
+        <h3 class="biz-service__name">AI Visibility Reporting</h3>
+        <p class="biz-service__desc">Monthly reporting on where and how often your brand appears in AI-generated answers across ChatGPT, Perplexity, and Google SGE — with actionable gap analysis included.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="biz-process">
+    <div class="biz-process__head">
+      <div class="biz-process__eye">— How it works</div>
+      <h2 class="biz-process__title">A <em>calm</em>, predictable process.</h2>
+    </div>
+    <div class="biz-process__list">
+      <div class="biz-process-step">
+        <div class="biz-process-step__num">I.</div>
+        <h3>Reach out</h3>
+        <p>Tell us about the job. A quick call or form is all it takes.</p>
+      </div>
+      <div class="biz-process-step">
+        <div class="biz-process-step__num">II.</div>
+        <h3>Free estimate</h3>
+        <p>A clear, written estimate — no surprises, no pressure.</p>
+      </div>
+      <div class="biz-process-step">
+        <div class="biz-process-step__num">III.</div>
+        <h3>We get to work</h3>
+        <p>Booked, scheduled, and done on time. You stay informed the whole way.</p>
+      </div>
+      <div class="biz-process-step">
+        <div class="biz-process-step__num">IV.</div>
+        <h3>Lasting guarantee</h3>
+        <p>We stand behind every job with a full workmanship guarantee.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="biz-testimonial">
+    <div class="biz-testimonial__inner">
+      <div class="biz-testimonial__mark">"</div>
+      <blockquote class="biz-testimonial__quote">Within 60 days of working with AEO Agency, our business started appearing in ChatGPT responses for three of our core service categories. We went from invisible to referenced — without touching our ad budget.</blockquote>
+      <div class="biz-testimonial__author">— Marcus T., Founder — Meridian Financial Advisors</div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="biz-reviews">
+    <div class="biz-reviews__head">
+      <div class="biz-reviews__eye">— What customers say</div>
+      <h2 class="biz-reviews__title">Reviews that <em>keep us honest.</em></h2>
+    </div>
+    <div class="biz-reviews__grid">
+      <figure class="biz-review">
+        <div class="biz-review__stars">★★★★★</div>
+        <blockquote>"Professional, on time, and fairly priced. The job was done right the first time."</blockquote>
+        <figcaption>— Dana P.</figcaption>
+      </figure>
+      <figure class="biz-review">
+        <div class="biz-review__stars">★★★★★</div>
+        <blockquote>"These folks care about their craft. You can tell from the second they show up."</blockquote>
+        <figcaption>— Marcus R.</figcaption>
+      </figure>
+      <figure class="biz-review">
+        <div class="biz-review__stars">★★★★★</div>
+        <blockquote>"Honest, clear pricing, no upsell. Will use them for every job going forward."</blockquote>
+        <figcaption>— Priya S.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="biz-contact">
+    <div class="biz-contact__left">
+      <h3>Let's <em>work together.</em></h3>
+      <p>Reach out below — we reply within the same business day.</p>
+    </div>
+    <ul class="biz-contact__list">
+      <li><strong>Phone</strong><span>+1 (800) 555-0192</span></li>
+      <li><strong>Email</strong><span>hello@aeoagency.com</span></li>
+      <li><strong>Address</strong><span>340 Pine Street, Suite 800, San Francisco, CA 94104</span></li>
+      <li><strong>Hours</strong><span>Monday – Friday, 9:00 AM – 6:00 PM PST</span></li>
+    </ul>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span><em>AEO Agency</em> · aeoagency.com</span>
+    <span>© 2026 — Showcase</span>
+  </footer>
+
+</section>
+</main>
+
+</body>
+</html>
